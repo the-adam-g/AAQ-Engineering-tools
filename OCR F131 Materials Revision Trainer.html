@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCR H127 F131 — Materials Revision Trainer</title>
+  <title>OCR H127 F131 — Materials Revision Trainer v2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,18 +52,18 @@
   </style>
 </head>
 <body class="text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
     <!-- Header -->
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-300 text-xs font-semibold tracking-wide uppercase mb-2">
-          OCR H127 • Unit F131
+          OCR H127 • Unit F131 • v2
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
           Materials Revision Trainer
         </h1>
         <p class="text-slate-400 text-sm mt-1">
-          The 1-second Force Test &amp; Ferrous/Non-Ferrous metals rapid drill
+          Force Test, Metals, Polymers, Processing, Heat Treatment &amp; Failure Mechanisms
         </p>
       </div>
       <!-- Global mini rule pill -->
@@ -78,27 +78,24 @@
     </header>
 
     <!-- Navigation Tabs -->
-    <nav class="grid grid-cols-3 gap-2 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl mb-6 shadow-inner" role="tablist">
-      <button
-        id="tab-force"
-        onclick="switchTab('force')"
-        class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-600 text-white shadow"
-      >
-        Force Test <span class="hidden sm:inline">(Mech vs Phys)</span>
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl mb-6 shadow-inner" role="tablist">
+      <button id="tab-force" onclick="switchTab('force')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-sky-600 text-white shadow">
+        Force Test
       </button>
-      <button
-        id="tab-metals"
-        onclick="switchTab('metals')"
-        class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800"
-      >
-        Metals Quiz <span class="hidden sm:inline">(Ferrous / Non-F)</span>
+      <button id="tab-metals" onclick="switchTab('metals')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+        Metals (16)
       </button>
-      <button
-        id="tab-ref"
-        onclick="switchTab('ref')"
-        class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800"
-      >
-        Quick Reference
+      <button id="tab-polymers" onclick="switchTab('polymers')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+        Polymers (12)
+      </button>
+      <button id="tab-process" onclick="switchTab('process')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+        Processing &amp; Heat (12)
+      </button>
+      <button id="tab-failure" onclick="switchTab('failure')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+        Failure &amp; Prev (10)
+      </button>
+      <button id="tab-ref" onclick="switchTab('ref')" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+        Cheat Sheet
       </button>
     </nav>
 
@@ -106,7 +103,6 @@
     <!-- MODE 1: MECHANICAL VS PHYSICAL (FORCE TEST)               -->
     <!-- ========================================================= -->
     <section id="panel-force" class="space-y-5">
-      <!-- Stats Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">
           <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Score</div>
@@ -126,12 +122,10 @@
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
         <div id="force-progressbar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- Quiz Card -->
       <div id="force-card" class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
         <div id="force-quiz-body">
           <div class="flex items-center justify-between gap-2 mb-4">
@@ -152,344 +146,210 @@
             </h2>
           </div>
 
-          <!-- Two Big Tactile Buttons -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <button
-              id="btn-mechanical"
-              onclick="answerForce('Mechanical')"
-              class="btn-tactile group flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-indigo-500/50 bg-indigo-500/10 hover:bg-indigo-500/20 hover:border-indigo-400 text-left focus:outline-none focus:ring-2 focus:ring-indigo-400"
-            >
-              <div class="flex items-center gap-2 text-lg font-extrabold text-indigo-200 group-hover:text-white">
-                Mechanical
-              </div>
-              <div class="text-xs text-indigo-300/90 mt-1">
-                Force / Load / Hit / Scratch / Bend
-              </div>
-              <div class="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-                <span class="keycap">←</span> or <span class="keycap">M</span>
-              </div>
+            <button id="btn-mechanical" onclick="answerForce('Mechanical')" class="btn-tactile group flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-indigo-500/50 bg-indigo-500/10 hover:bg-indigo-500/20 hover:border-indigo-400 text-left focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <div class="flex items-center gap-2 text-lg font-extrabold text-indigo-200 group-hover:text-white">Mechanical</div>
+              <div class="text-xs text-indigo-300/90 mt-1">Force / Load / Hit / Scratch / Bend</div>
+              <div class="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-400"><span class="keycap">←</span> or <span class="keycap">M</span></div>
             </button>
 
-            <button
-              id="btn-physical"
-              onclick="answerForce('Physical')"
-              class="btn-tactile group flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 hover:border-amber-400 text-left focus:outline-none focus:ring-2 focus:ring-amber-400"
-            >
-              <div class="flex items-center gap-2 text-lg font-extrabold text-amber-200 group-hover:text-white">
-                Physical
-              </div>
-              <div class="text-xs text-amber-300/90 mt-1">
-                Heat / Electric / Chemical / Mass / Process
-              </div>
-              <div class="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-                <span class="keycap">→</span> or <span class="keycap">P</span>
-              </div>
+            <button id="btn-physical" onclick="answerForce('Physical')" class="btn-tactile group flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 hover:border-amber-400 text-left focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <div class="flex items-center gap-2 text-lg font-extrabold text-amber-200 group-hover:text-white">Physical</div>
+              <div class="text-xs text-amber-300/90 mt-1">Heat / Electric / Chemical / Mass / Process</div>
+              <div class="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-400"><span class="keycap">→</span> or <span class="keycap">P</span></div>
             </button>
           </div>
 
-          <!-- Instant Feedback Box -->
           <div id="force-feedback" class="hidden mt-5 p-4 rounded-2xl border">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <div id="force-feedback-title" class="font-bold text-sm"></div>
                 <p id="force-feedback-text" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
               </div>
-              <button
-                id="force-next-btn"
-                onclick="nextForceQuestion()"
-                class="btn-tactile shrink-0 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-200 inline-flex items-center justify-center gap-2"
-              >
+              <button id="force-next-btn" onclick="nextForceQuestion()" class="btn-tactile shrink-0 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-200 inline-flex items-center justify-center gap-2">
                 Next <span class="keycap text-slate-800 border-slate-400 bg-slate-200/70">Enter</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Round Complete View -->
         <div id="force-complete" class="hidden text-center py-6 space-y-5">
           <div class="text-4xl">🎯</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Round Complete!</h2>
           <p id="force-summary-text" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
-
           <div id="force-mistakes-list" class="hidden text-left bg-slate-950/60 border border-slate-800 rounded-2xl p-4 max-w-lg mx-auto">
             <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2">Properties to Drill</div>
             <ul id="force-mistakes-ul" class="space-y-1.5 text-sm text-slate-200"></ul>
           </div>
-
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              id="force-drill-mistakes-btn"
-              onclick="startForceRound(true)"
-              class="hidden btn-tactile px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg"
-            >
-              Drill Mistakes Only
-            </button>
-            <button
-              onclick="startForceRound(false)"
-              class="btn-tactile px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg"
-            >
-              Restart Full Deck (22)
-            </button>
+            <button id="force-drill-mistakes-btn" onclick="startForceRound(true)" class="hidden btn-tactile px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg">Drill Mistakes Only</button>
+            <button onclick="startForceRound(false)" class="btn-tactile px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg">Restart Full Deck (22)</button>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Quick Action -->
       <div class="flex items-center justify-between text-xs text-slate-400 px-1">
         <span>Tip: Use keyboard arrows (<span class="keycap">←</span> / <span class="keycap">→</span>) and <span class="keycap">Enter</span> for speed runs.</span>
-        <button onclick="startForceRound(false)" class="text-sky-400 hover:text-sky-300 font-semibold underline-offset-2 hover:underline">
-          Shuffle &amp; Reset
-        </button>
+        <button onclick="startForceRound(false)" class="text-sky-400 hover:text-sky-300 font-semibold underline-offset-2 hover:underline">Shuffle &amp; Reset</button>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- MODE 2: FERROUS & NON-FERROUS METALS QUIZ                 -->
+    <!-- REUSABLE MCQ PANELS (METALS, POLYMERS, PROCESS, FAILURE)  -->
     <!-- ========================================================= -->
-    <section id="panel-metals" class="hidden space-y-5">
-      <!-- Stats Bar -->
+    <section id="panel-mcq" class="hidden space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">
           <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Score</div>
-          <div id="metals-score" class="text-xl font-extrabold text-white mt-0.5">0 / 0</div>
+          <div id="mcq-score" class="text-xl font-extrabold text-white mt-0.5">0 / 0</div>
         </div>
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">
           <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Accuracy</div>
-          <div id="metals-accuracy" class="text-xl font-extrabold text-sky-400 mt-0.5">—</div>
+          <div id="mcq-accuracy" class="text-xl font-extrabold text-sky-400 mt-0.5">—</div>
         </div>
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">
           <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Streak</div>
-          <div id="metals-streak" class="text-xl font-extrabold text-emerald-400 mt-0.5">0 🔥</div>
+          <div id="mcq-streak" class="text-xl font-extrabold text-emerald-400 mt-0.5">0 🔥</div>
         </div>
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-center">
           <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Progress</div>
-          <div id="metals-progress" class="text-xl font-extrabold text-slate-200 mt-0.5">1 / 16</div>
+          <div id="mcq-progress" class="text-xl font-extrabold text-slate-200 mt-0.5">1 / 16</div>
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-        <div id="metals-progressbar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        <div id="mcq-progressbar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- Quiz Card -->
-      <div id="metals-card" class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
-        <div id="metals-quiz-body">
+      <div id="mcq-card" class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div id="mcq-quiz-body">
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span id="metals-category-badge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-xs font-semibold">
-              Ferrous Metal
-            </span>
-            <span id="metals-mode-badge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">
-              Full Deck
-            </span>
+            <span id="mcq-category-badge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-xs font-semibold">Category</span>
+            <span id="mcq-mode-badge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">Full Deck</span>
           </div>
 
-          <h2 id="metals-question" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6">
-            Loading question...
-          </h2>
+          <h2 id="mcq-question" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6">Loading question...</h2>
 
-          <div id="metals-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-          <!-- Instant Feedback Box -->
-          <div id="metals-feedback" class="hidden mt-5 p-4 rounded-2xl border">
+          <div id="mcq-feedback" class="hidden mt-5 p-4 rounded-2xl border">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <div id="metals-feedback-title" class="font-bold text-sm"></div>
-                <p id="metals-feedback-text" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
+                <div id="mcq-feedback-title" class="font-bold text-sm"></div>
+                <p id="mcq-feedback-text" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
               </div>
-              <button
-                id="metals-next-btn"
-                onclick="nextMetalsQuestion()"
-                class="btn-tactile shrink-0 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-200"
-              >
-                Next
-              </button>
+              <button id="mcq-next-btn" onclick="nextMcqQuestion()" class="btn-tactile shrink-0 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-200">Next</button>
             </div>
           </div>
         </div>
 
-        <!-- Round Complete View -->
-        <div id="metals-complete" class="hidden text-center py-6 space-y-5">
-          <div class="text-4xl">⚙️</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Metals Round Complete!</h2>
-          <p id="metals-summary-text" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
+        <div id="mcq-complete" class="hidden text-center py-6 space-y-5">
+          <div id="mcq-complete-icon" class="text-4xl">⚙️</div>
+          <h2 id="mcq-complete-title" class="text-2xl sm:text-3xl font-extrabold text-white">Round Complete!</h2>
+          <p id="mcq-summary-text" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
 
-          <div id="metals-mistakes-list" class="hidden text-left bg-slate-950/60 border border-slate-800 rounded-2xl p-4 max-w-lg mx-auto">
+          <div id="mcq-mistakes-list" class="hidden text-left bg-slate-950/60 border border-slate-800 rounded-2xl p-4 max-w-lg mx-auto">
             <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2">Questions to Drill</div>
-            <ul id="metals-mistakes-ul" class="space-y-1.5 text-sm text-slate-200"></ul>
+            <ul id="mcq-mistakes-ul" class="space-y-1.5 text-sm text-slate-200"></ul>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              id="metals-drill-mistakes-btn"
-              onclick="startMetalsRound(true)"
-              class="hidden btn-tactile px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg"
-            >
-              Drill Mistakes
-            </button>
-            <button
-              onclick="startMetalsRound(false)"
-              class="btn-tactile px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg"
-            >
-              Restart All Metals
-            </button>
+            <button id="mcq-drill-mistakes-btn" onclick="startMcqRound(activeTab, true)" class="hidden btn-tactile px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg">Drill Mistakes</button>
+            <button onclick="startMcqRound(activeTab, false)" class="btn-tactile px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg">Restart Deck</button>
           </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-        <span>Covers carbon %, applications, properties, limitations &amp; why each metal is chosen.</span>
-        <button onclick="startMetalsRound(false)" class="text-sky-400 hover:text-sky-300 font-semibold underline-offset-2 hover:underline">
-          Shuffle &amp; Reset
-        </button>
+        <span id="mcq-footer-tip">OCR F131 targeted practice deck.</span>
+        <button onclick="startMcqRound(activeTab, false)" class="text-sky-400 hover:text-sky-300 font-semibold underline-offset-2 hover:underline">Shuffle &amp; Reset</button>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- MODE 3: QUICK REFERENCE CHEAT SHEET                       -->
+    <!-- MODE 6: QUICK REFERENCE CHEAT SHEET                       -->
     <!-- ========================================================= -->
     <section id="panel-ref" class="hidden space-y-6">
-      <!-- Mechanical vs Physical Card -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-slate-900/90 border border-indigo-500/40 rounded-3xl p-5 shadow-xl">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-lg font-extrabold text-indigo-300">Mechanical Properties (1.1)</h2>
             <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-200 text-xs font-bold">YES to Force</span>
           </div>
-          <p class="text-xs text-slate-400 mb-3">Response to an externally applied force (push, pull, hit, bend, twist, scratch).</p>
           <ul class="grid grid-cols-1 gap-1.5 text-sm text-slate-200">
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Strength (general)</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Tensile strength</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Compressive strength</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Shear strength</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Torsional strength</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Fatigue strength</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Ductility</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Malleability</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Machinability</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Toughness</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Rigidity / Stiffness</li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Strength (Tensile, Compressive, Shear, Torsional, Fatigue)</li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Ductility, Malleability, Machinability</li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Toughness, Rigidity / Stiffness, Creep resistance</li>
             <li class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-rose-500/30">• Hardness <span class="text-xs text-rose-300 font-semibold">(Trap: vs Hardenability!)</span></li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Creep resistance</li>
           </ul>
         </div>
-
         <div class="bg-slate-900/90 border border-amber-500/40 rounded-3xl p-5 shadow-xl">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-lg font-extrabold text-amber-300">Physical Properties (1.2)</h2>
             <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 text-xs font-bold">NO to Force</span>
           </div>
-          <p class="text-xs text-slate-400 mb-3">Inherent properties involving mass, heat, electricity, chemicals, or processing.</p>
           <ul class="grid grid-cols-1 gap-1.5 text-sm text-slate-200">
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Density <span class="text-xs text-slate-400">(say "low density", not lightweight)</span></li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Melting point</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-rose-500/30">• Corrosion resistance <span class="text-xs text-rose-300 font-semibold">(Chemical!)</span></li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Electrical conductivity / resistivity</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-rose-500/30">• Hardenability <span class="text-xs text-rose-300 font-semibold">(Heat treatment depth!)</span></li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Thermal conductivity</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Thermal expansivity</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Fusibility</li>
-            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-rose-500/30">• Weldability <span class="text-xs text-rose-300 font-semibold">(Process!)</span></li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Density, Melting point, Fusibility</li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70">• Electrical &amp; Thermal conductivity, Thermal expansivity</li>
+            <li class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-rose-500/30">• Corrosion resistance, Hardenability, Weldability</li>
           </ul>
         </div>
       </div>
 
-      <!-- Ferrous Carbon Dial Table -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-xl overflow-x-auto">
-        <h2 class="text-lg font-extrabold text-white mb-1">Ferrous Metals — The Carbon % Dial (2.1.1)</h2>
-        <p class="text-xs text-slate-400 mb-4">More carbon = more atoms blocking iron layers = harder &amp; more brittle (less ductile &amp; less weldable).</p>
+        <h2 class="text-lg font-extrabold text-white mb-3">Hot vs Cold Working &amp; Aluminium Heat Treatment (3.1.1 / 3.1.2)</h2>
         <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
           <thead>
             <tr class="border-b border-slate-700 text-slate-300">
-              <th class="py-2 pr-3">Metal</th>
-              <th class="py-2 pr-3">Carbon %</th>
-              <th class="py-2 pr-3">Key Properties</th>
-              <th class="py-2 pr-3">Limitations</th>
-              <th class="py-2">Applications</th>
+              <th class="py-2 pr-3">Process</th>
+              <th class="py-2 pr-3">Temperature / Mechanism</th>
+              <th class="py-2">Effect on Structure &amp; Properties</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/80 text-slate-200">
             <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Low Carbon Steel</td>
-              <td class="py-2.5 pr-3">~0.3%</td>
-              <td class="py-2.5 pr-3">Ductile, malleable, weldable, easy to roll</td>
-              <td class="py-2.5 pr-3 text-slate-400">Rusts; fairly low strength</td>
-              <td class="py-2.5">Car body panels, girders (I-beams)</td>
+              <td class="py-2.5 pr-3 font-bold text-white">Cold Working</td>
+              <td class="py-2.5 pr-3">Below recrystallisation temp</td>
+              <td class="py-2.5">Elongated grains, work hardening → stronger, harder, <strong>more brittle</strong>, good surface finish.</td>
             </tr>
             <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Medium Carbon Steel</td>
-              <td class="py-2.5 pr-3">0.3–0.8%</td>
-              <td class="py-2.5 pr-3">Balanced strength &amp; high hardenability</td>
-              <td class="py-2.5 pr-3 text-slate-400">Rusts; less ductile &amp; less weldable</td>
-              <td class="py-2.5">Axles, gears</td>
+              <td class="py-2.5 pr-3 font-bold text-white">Hot Working</td>
+              <td class="py-2.5 pr-3">Above recrystallisation temp</td>
+              <td class="py-2.5">New equiaxed grains, relieves internal stresses → stays ductile, easier to deform, poorer surface finish (oxide scale).</td>
             </tr>
             <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">High Carbon Steel</td>
-              <td class="py-2.5 pr-3">~1.5%</td>
-              <td class="py-2.5 pr-3">Very hard, stiff, high hardenability</td>
-              <td class="py-2.5 pr-3 text-slate-400">Rusts; brittle, low ductility</td>
-              <td class="py-2.5">Cutting tools, springs, gears</td>
+              <td class="py-2.5 pr-3 font-bold text-emerald-300">Aluminium Annealing</td>
+              <td class="py-2.5 pr-3">Heat ~300–415 °C, soak, slow cool</td>
+              <td class="py-2.5">Relieves internal stresses from cold working, restores ductility &amp; softness so it can be formed again.</td>
             </tr>
             <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Cast Iron</td>
-              <td class="py-2.5 pr-3">~2–4%</td>
-              <td class="py-2.5 pr-3">Castable, rigid, dampens vibrations, hard</td>
-              <td class="py-2.5 pr-3 text-slate-400">Rusts; brittle, low ductility</td>
-              <td class="py-2.5">Engine blocks, anvils, frying pans, machine beds</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-emerald-300">Stainless Steel</td>
-              <td class="py-2.5 pr-3">~0.5% (+Cr)</td>
-              <td class="py-2.5 pr-3">Does NOT rust (chromium), fair hardness</td>
-              <td class="py-2.5 pr-3 text-slate-400">Expensive, harder to machine</td>
-              <td class="py-2.5">Cutlery, sinks, kitchen surfaces</td>
+              <td class="py-2.5 pr-3 font-bold text-sky-300">Precipitation (Age) Hardening</td>
+              <td class="py-2.5 pr-3">1. Solution treat → 2. Quench → 3. Age</td>
+              <td class="py-2.5">Forms tiny dispersed precipitates that pin dislocations → massively increases strength &amp; hardness of Al alloys.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- Non-Ferrous Summary Table -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-xl overflow-x-auto">
-        <h2 class="text-lg font-extrabold text-white mb-3">Non-Ferrous Metals Quick Summary (2.1.2)</h2>
+        <h2 class="text-lg font-extrabold text-white mb-3">Polymers Quick Summary (2.2.1 / 2.2.2)</h2>
         <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
           <thead>
             <tr class="border-b border-slate-700 text-slate-300">
-              <th class="py-2 pr-3">Metal</th>
-              <th class="py-2 pr-3">Why It's Chosen</th>
-              <th class="py-2">Key Applications</th>
+              <th class="py-2 pr-3">Polymer</th>
+              <th class="py-2 pr-3">Type</th>
+              <th class="py-2 pr-3">Key Properties</th>
+              <th class="py-2">Applications</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/80 text-slate-200">
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Aluminium &amp; Alloys</td>
-              <td class="py-2.5 pr-3">Low density, formable (easy to roll), cheaper than copper for lines</td>
-              <td class="py-2.5">Aircraft skin, overhead power lines (steel core)</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Titanium</td>
-              <td class="py-2.5 pr-3">High strength-to-weight ratio, tough, biocompatible, corrosion resistant</td>
-              <td class="py-2.5">Medical implants, aerospace brackets</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Copper</td>
-              <td class="py-2.5 pr-3">High ductility, high electrical conductivity</td>
-              <td class="py-2.5">Electrical cables, wiring</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Nickel-based Superalloys</td>
-              <td class="py-2.5 pr-3">Withstand creep at very high temperatures</td>
-              <td class="py-2.5">Jet engine / gas turbine blades</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Zinc</td>
-              <td class="py-2.5 pr-3">Very reactive (sacrificial anode), low melting point, corrosion resistant</td>
-              <td class="py-2.5">Galvanising / coating steel</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-3 font-bold text-white">Brass (Cu + Zn)</td>
-              <td class="py-2.5 pr-3">High machinability, corrosion resistant, strong</td>
-              <td class="py-2.5">Plumbing fittings, valves</td>
-            </tr>
+            <tr><td class="py-2 pr-3 font-bold">ABS</td><td class="py-2 pr-3">Thermoplastic</td><td class="py-2 pr-3">Tough, impact resistant, good insulator</td><td class="py-2">Power tool casings, Lego, helmets</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">HIPS</td><td class="py-2 pr-3">Thermoplastic</td><td class="py-2 pr-3">Cheap, rigid, easy to vacuum form</td><td class="py-2">Food packaging, yoghurt pots</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">PP (Polypropylene)</td><td class="py-2 pr-3">Thermoplastic</td><td class="py-2 pr-3">Fatigue resistant (living hinges), chemical resistant</td><td class="py-2">Bottle caps, medical syringes</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Polycarbonate (PC)</td><td class="py-2 pr-3">Thermoplastic</td><td class="py-2 pr-3">Transparent, very tough/impact resistant</td><td class="py-2">Safety goggles, bulletproof glass</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">PLA</td><td class="py-2 pr-3">Thermoplastic</td><td class="py-2 pr-3">Bio-based, biodegradable, easy to 3D print</td><td class="py-2">3D printing, compostable cups</td></tr>
+            <tr><td class="py-2 pr-3 font-bold text-amber-300">UF / MF / PF</td><td class="py-2 pr-3">Thermoset</td><td class="py-2 pr-3">Hard, rigid, heat resistant, electrical insulator</td><td class="py-2">Plug sockets (UF), tableware (MF), handles (PF)</td></tr>
+            <tr><td class="py-2 pr-3 font-bold text-amber-300">Epoxy / Polyester</td><td class="py-2 pr-3">Thermoset</td><td class="py-2 pr-3">Strong cross-linked adhesive / matrix</td><td class="py-2">CRP/GRP composite matrices, coatings</td></tr>
           </tbody>
         </table>
       </div>
@@ -498,10 +358,9 @@
 
   <script>
     // =========================================================================
-    // 1. DATA: ALL 22 OCR F131 PROPERTIES (MECHANICAL VS PHYSICAL)
+    // 1. DATA: FORCE TEST (22 PROPERTIES)
     // =========================================================================
     const forceProperties = [
-      // Mechanical (13)
       { name: "Strength", type: "Mechanical", trap: false, why: "Force Test = YES. Measures resistance to an applied force or load without failing." },
       { name: "Torsional strength", type: "Mechanical", trap: false, why: "Force Test = YES. You have to twist the material to test its torsional resistance." },
       { name: "Fatigue strength", type: "Mechanical", trap: false, why: "Force Test = YES. Tested by applying repeated cyclic loads over time (Wöhler test)." },
@@ -515,8 +374,6 @@
       { name: "Rigidity / Stiffness", type: "Mechanical", trap: false, why: "Force Test = YES. You apply a bending/stretching force to see how little it deflects." },
       { name: "Hardness", type: "Mechanical", trap: true, why: "TRAP! Force Test = YES. Hardness requires scratching or indenting the surface with force (unlike Hardenability)." },
       { name: "Creep resistance", type: "Mechanical", trap: false, why: "Force Test = YES. Resists slow deformation under a constant mechanical load (usually at high temp)." },
-
-      // Physical (9)
       { name: "Density", type: "Physical", trap: false, why: "Force Test = NO. Inherent mass per unit volume — no force required (always say 'low density', not 'lightweight')." },
       { name: "Melting point", type: "Physical", trap: false, why: "Force Test = NO. Determined by heat/temperature only — never use on 'mechanical properties only' questions!" },
       { name: "Corrosion resistance", type: "Physical", trap: true, why: "TRAP! Force Test = NO. It is a chemical reaction with the environment, not an applied mechanical force." },
@@ -529,122 +386,88 @@
     ];
 
     // =========================================================================
-    // 2. DATA: FERROUS & NON-FERROUS METALS QUIZ (16 QUESTIONS)
+    // 2. DATA: MCQ DECKS
     // =========================================================================
-    const metalsQuestions = [
-      {
-        cat: "Ferrous Metal",
-        q: "Which ferrous metal contains ~2–4% carbon, dampens vibrations, is castable, and is used for engine blocks, anvils, and frying pans?",
-        options: ["Low carbon steel", "Cast iron", "Medium carbon steel", "Stainless steel"],
-        answer: "Cast iron",
-        why: "Cast iron (~2–4% C) is brittle and rigid due to its high carbon content, pours easily when molten, and excels at dampening vibrations."
+    const decks = {
+      metals: {
+        icon: "⚙️",
+        title: "Metals Round Complete!",
+        tip: "Covers ferrous carbon % dial, stainless steel traps & non-ferrous metals (2.1.1 & 2.1.2).",
+        items: [
+          { cat: "Ferrous Metal", q: "Which ferrous metal contains ~2–4% carbon, dampens vibrations, is castable, and is used for engine blocks, anvils, and frying pans?", options: ["Low carbon steel", "Cast iron", "Medium carbon steel", "Stainless steel"], answer: "Cast iron", why: "Cast iron (~2–4% C) is brittle and rigid due to its high carbon content, pours easily when molten, and excels at dampening vibrations." },
+          { cat: "Ferrous Metal", q: "What is the approximate carbon content of low carbon steel (used for car body panels and I-beam girders)?", options: ["~0.3% C", "0.3–0.8% C", "~1.5% C", "~2–4% C"], answer: "~0.3% C", why: "With only ~0.3% carbon, very few atoms block the iron layers — making it ductile, malleable, easy to roll, and easy to weld." },
+          { cat: "Ferrous Metal", q: "Which steel has 0.3–0.8% carbon and is chosen for axles and gears because it balances high strength and hardenability?", options: ["Low carbon steel", "Medium carbon steel", "High carbon steel", "Cast iron"], answer: "Medium carbon steel", why: "Medium carbon steel (0.3–0.8% C) sits in the sweet spot between ductility and hardness, though it is less weldable than low carbon steel." },
+          { cat: "Ferrous Metal", q: "Which ferrous metal (~1.5% C) is very hard, stiff, brittle, and used for cutting tools and springs?", options: ["High carbon steel", "Low carbon steel", "Stainless steel", "Medium carbon steel"], answer: "High carbon steel", why: "Around 1.5% carbon locks the iron lattice tightly — giving very high hardness and hardenability, at the cost of brittleness." },
+          { cat: "Ferrous Metal", q: "Why does stainless steel resist rusting in cutlery, sinks, and kitchen surfaces?", options: ["It contains no iron", "It contains chromium", "It contains ~2% carbon", "It is coated in zinc"], answer: "It contains chromium", why: "Chromium forms a protective passive oxide layer on stainless steel so it does NOT rust." },
+          { cat: "Ferrous Metal", q: "Which of these is a genuine limitation of stainless steel (unlike plain carbon steels)?", options: ["Rusts rapidly in air", "Expensive and harder to machine", "Cannot be used near water", "Melts below 500 °C"], answer: "Expensive and harder to machine", why: "Stainless steel does NOT rust! Its main drawbacks are higher cost and harder machinability." },
+          { cat: "Ferrous Metal", q: "Why is low carbon steel ideal for car body panels that experience crash impacts?", options: ["It is extremely brittle", "It is malleable and absorbs energy", "It has the highest carbon %", "It is immune to rust"], answer: "It is malleable and absorbs energy", why: "Low carbon steel is malleable and ductile — easy to roll/form and able to deform to absorb energy during a crash." },
+          { cat: "Non-Ferrous Metal", q: "When justifying aluminium alloy for an aircraft skin, which exact OCR phrase should you write instead of 'lightweight'?", options: ["High density", "Low density", "High melting point", "High carbon content"], answer: "Low density", why: "OCR mark schemes often reject 'lightweight' on its own. Always write 'low density' (or 'high strength-to-weight ratio')." },
+          { cat: "Non-Ferrous Metal", q: "Why is aluminium (with a steel core) used for overhead power transmission lines instead of pure copper?", options: ["Aluminium is a better conductor", "Aluminium has lower density and lower cost", "Copper melts in sunlight", "Copper cannot be drawn into wires"], answer: "Aluminium has lower density and lower cost", why: "Although copper conducts slightly better, pure copper cables would be too heavy (sagging between pylons) and much more expensive." },
+          { cat: "Non-Ferrous Metal", q: "Which non-ferrous metal is chosen for medical implants because it is tough, corrosion resistant, biocompatible, and has a high strength-to-weight ratio?", options: ["Brass", "Zinc", "Titanium", "Copper"], answer: "Titanium", why: "Titanium does not react with the human body (biocompatible) and combines toughness with corrosion resistance and a high strength-to-weight ratio." },
+          { cat: "Non-Ferrous Metal", q: "Which two key properties make copper the standard choice for domestic electrical cables?", options: ["High hardness and brittleness", "High ductility and high electrical conductivity", "Low melting point and sacrificial reactivity", "High density and magnetism"], answer: "High ductility and high electrical conductivity", why: "Copper conducts electricity efficiently with low resistance, and its high ductility allows it to be drawn into thin wires." },
+          { cat: "Non-Ferrous Metal", q: "Which material is used for jet engine turbine blades because it withstands creep at very high temperatures?", options: ["Zinc", "Brass", "Nickel-based superalloys", "Cast iron"], answer: "Nickel-based superalloys", why: "Turbine blades experience constant high stress at extreme temperatures; nickel-based superalloys resist creep failure." },
+          { cat: "Non-Ferrous Metal", q: "Why is zinc used to coat (galvanise) steel structures outdoors?", options: ["It is less reactive than steel", "It is very reactive (sacrificial anode) and has a low melting point", "It increases steel's carbon %", "It makes steel magnetic"], answer: "It is very reactive (sacrificial anode) and has a low melting point", why: "Zinc is more reactive than iron, so it corrodes sacrificially even when scratched, and its low melting point makes hot-dip coating practical." },
+          { cat: "Non-Ferrous Metal", q: "Brass is an alloy of which two metals?", options: ["Copper + Tin", "Copper + Zinc", "Iron + Chromium", "Aluminium + Nickel"], answer: "Copper + Zinc", why: "Brass is a copper–zinc alloy known for high machinability, strength, and corrosion resistance." },
+          { cat: "Non-Ferrous Metal", q: "Which application is a classic use for brass due to its high machinability, strength, and corrosion resistance?", options: ["Aircraft fuselage skin", "Plumbing fittings", "Jet turbine blades", "Transmission gears"], answer: "Plumbing fittings", why: "Brass machines cleanly into threaded pipe joints/valves and resists corrosion from water." },
+          { cat: "Carbon % Dial", q: "As you increase the carbon content in ferrous metals (from ~0.3% to ~1.5%), what happens to the metal's ductility and weldability?", options: ["Both increase", "Both decrease", "Ductility increases, weldability decreases", "Neither changes"], answer: "Both decrease", why: "More carbon atoms block iron layers from sliding — increasing hardness and brittleness, while decreasing ductility and weldability." }
+        ]
       },
-      {
-        cat: "Ferrous Metal",
-        q: "What is the approximate carbon content of low carbon steel (used for car body panels and I-beam girders)?",
-        options: ["~0.3% C", "0.3–0.8% C", "~1.5% C", "~2–4% C"],
-        answer: "~0.3% C",
-        why: "With only ~0.3% carbon, very few atoms block the iron layers — making it ductile, malleable, easy to roll, and easy to weld."
+      polymers: {
+        icon: "🧪",
+        title: "Polymers Round Complete!",
+        tip: "Covers thermoplastic bonding, ABS/HIPS/PP/PC/PLA & thermosetting polymers (2.2.1 & 2.2.2).",
+        items: [
+          { cat: "Bonding & Structure", q: "What TWO types of bonds are present in a thermoplastic polymer?", options: ["Ionic bonds between chains", "Covalent bonds inside chains + weak van der Waals forces between chains", "Cross-link covalent bonds between chains", "Metallic bonds"], answer: "Covalent bonds inside chains + weak van der Waals forces between chains", why: "Weak van der Waals forces between chains allow thermoplastics to soften and be remelted when heated." },
+          { cat: "Bonding & Structure", q: "Why can thermosetting polymers NOT be remelted or easily recycled once cured?", options: ["They contain no carbon", "Strong permanent covalent cross-links lock the polymer chains together", "They are made only of metals", "Their van der Waals forces dissolve in air"], answer: "Strong permanent covalent cross-links lock the polymer chains together", why: "Cross-links prevent chains from sliding past each other, so heating causes charring/degradation rather than melting." },
+          { cat: "Thermoplastic", q: "Which thermoplastic is tough, impact resistant, a good electrical insulator, and used for power tool casings and Lego bricks?", options: ["HIPS", "ABS", "PLA", "Urea formaldehyde"], answer: "ABS", why: "Acrylonitrile butadiene styrene (ABS) balances toughness, impact strength, and good surface finish." },
+          { cat: "Thermoplastic", q: "Which thermoplastic is cheap, rigid, easy to vacuum form, and commonly used for yoghurt pots and disposable food trays?", options: ["Polycarbonate", "HIPS", "Epoxy resin", "ABS"], answer: "HIPS", why: "High Impact Polystyrene (HIPS) is widely used for vacuum-formed packaging." },
+          { cat: "Thermoplastic", q: "Which thermoplastic has excellent fatigue resistance (ideal for 'living hinges' on shampoo bottle caps) and chemical resistance?", options: ["Polypropylene (PP)", "PLA", "Phenol formaldehyde", "HIPS"], answer: "Polypropylene (PP)", why: "PP bends repeatedly without cracking, making it the go-to material for integral/living hinges and medical syringes." },
+          { cat: "Thermoplastic", q: "Which thermoplastic is transparent, extremely impact resistant, and used for safety goggles, visors, and aircraft windows?", options: ["ABS", "HIPS", "Polycarbonate (PC)", "Polyester resin"], answer: "Polycarbonate (PC)", why: "Polycarbonate combines optical clarity with very high toughness/impact resistance." },
+          { cat: "Thermoplastic", q: "What makes Polylactic acid (PLA) unique compared to oil-based thermoplastics like ABS and HIPS?", options: ["It is a thermoset", "It is bio-based (renewable) and biodegradable", "It resists very high temperatures above 300 °C", "It conducts electricity"], answer: "It is bio-based (renewable) and biodegradable", why: "PLA is derived from renewable plant starch (e.g. corn) and is popular for 3D printing." },
+          { cat: "Thermoset", q: "Which thermoset is white, rigid, heat resistant, an excellent electrical insulator, and commonly used for UK plug sockets and light switches?", options: ["Urea formaldehyde (UF)", "Polypropylene (PP)", "PLA", "HIPS"], answer: "Urea formaldehyde (UF)", why: "UF is a hard, brittle electrical insulator ideal for mains electrical fittings." },
+          { cat: "Thermoset", q: "Which thermoset is scratch resistant, stain resistant, hygienic, and used for kitchen worktop laminates and unbreakable picnic tableware?", options: ["Melamine formaldehyde (MF)", "Epoxy resin", "Polycarbonate", "ABS"], answer: "Melamine formaldehyde (MF)", why: "MF resists heat, scratches, and staining—perfect for food-contact tableware and laminates." },
+          { cat: "Thermoset", q: "Which early thermoset (Bakelite) is dark, heat resistant, and used for saucepan handles and electrical insulators?", options: ["Phenol formaldehyde (PF)", "PLA", "Polypropylene", "HIPS"], answer: "Phenol formaldehyde (PF)", why: "PF is a rigid, heat-resistant phenolic thermoset." },
+          { cat: "Thermoset", q: "Which thermoset resin is most commonly used as the high-strength matrix in Carbon Reinforced Polymer (CRP) composites and structural adhesives?", options: ["Epoxy resin", "HIPS", "PLA", "Polypropylene"], answer: "Epoxy resin", why: "Epoxy offers superior adhesion, low shrinkage, and high strength compared to polyester resin." },
+          { cat: "Thermoset", q: "Which thermoset resin is cheaper than epoxy and commonly used as the matrix for Glass Reinforced Polymer (GRP / fibreglass) boat hulls?", options: ["Polyester resin", "ABS", "Polycarbonate", "Urea formaldehyde"], answer: "Polyester resin", why: "Polyester resin is lower-cost and widely paired with glass fibres in marine/bodywork GRP." }
+        ]
       },
-      {
-        cat: "Ferrous Metal",
-        q: "Which steel has 0.3–0.8% carbon and is chosen for axles and gears because it balances high strength and hardenability?",
-        options: ["Low carbon steel", "Medium carbon steel", "High carbon steel", "Cast iron"],
-        answer: "Medium carbon steel",
-        why: "Medium carbon steel (0.3–0.8% C) sits in the sweet spot between ductility and hardness, though it is less weldable than low carbon steel."
+      process: {
+        icon: "🔥",
+        title: "Processing & Heat Treatment Complete!",
+        tip: "Covers forming, casting, hot vs cold working, and aluminium annealing & precipitation hardening (3.1.1 & 3.1.2).",
+        items: [
+          { cat: "Forming vs Casting", q: "What is the fundamental difference between forming (e.g. forging/rolling) and casting?", options: ["Forming uses molten metal; casting keeps it solid", "Forming shapes solid/heated metal using force; casting pours molten metal into a mould", "Forming is only for plastics", "Casting elongates grains under tension"], answer: "Forming shapes solid/heated metal using force; casting pours molten metal into a mould", why: "Always state both halves with 'whereas...' in OCR comparison questions!" },
+          { cat: "Cold Working", q: "What happens to the internal grain structure of a metal during cold working (rolling/drawing below recrystallisation temp)?", options: ["Grains dissolve completely", "Grains become elongated and packed together, restricting dislocation movement", "Grains grow larger and softer", "Oxide scale forms heavily on the surface"], answer: "Grains become elongated and packed together, restricting dislocation movement", why: "Restricted dislocations = work hardening (stronger, harder, stiffer, MORE brittle)." },
+          { cat: "Hot Working", q: "Why does hot working (above recrystallisation temp) leave a metal more ductile than cold working?", options: ["Heat prevents atoms from moving", "Heat triggers recrystallisation, forming new strain-free equiaxed grains and relieving internal stresses", "It adds carbon to the surface", "It increases surface hardness"], answer: "Heat triggers recrystallisation, forming new strain-free equiaxed grains and relieving internal stresses", why: "Hot working relieves internal stresses so the metal can be deformed heavily without cracking." },
+          { cat: "Cold vs Hot Working", q: "Which advantage does cold working have over hot working?", options: ["Lower force required to shape", "Better surface finish and tighter dimensional accuracy (no oxide scale)", "Produces unlimited ductility", "Never causes work hardening"], answer: "Better surface finish and tighter dimensional accuracy (no oxide scale)", why: "Hot working leaves a rough oxide scale on the surface; cold working gives a smooth, accurate finish." },
+          { cat: "Aluminium Heat Treatment", q: "What is the MAIN purpose of annealing a cold-worked aluminium alloy?", options: ["To make it as hard and brittle as possible", "To relieve internal stresses and restore ductility/softness for further forming", "To melt it completely for casting", "To coat it in zinc"], answer: "To relieve internal stresses and restore ductility/softness for further forming", why: "Annealing heats the alloy, holds it, then slowly cools it so grains recrystallise and internal stresses relax." },
+          { cat: "Aluminium Heat Treatment", q: "Put the 3 stages of precipitation (age) hardening for aluminium alloys in the correct order:", options: ["Age → Quench → Solution treat", "Solution heat treat → Quench → Age (precipitate)", "Quench → Anneal → Forge", "Melt → Slow cool → Temper"], answer: "Solution heat treat → Quench → Age (precipitate)", why: "1. Solution treat dissolves alloying elements; 2. Quench traps them in a supersaturated solution; 3. Ageing forms tiny precipitates." },
+          { cat: "Aluminium Heat Treatment", q: "How do the tiny precipitates formed during precipitation hardening strengthen an aluminium alloy?", options: ["They melt the grain boundaries", "They pin/block dislocations from moving through the crystal lattice", "They remove all alloying atoms", "They make the metal lighter"], answer: "They pin/block dislocations from moving through the crystal lattice", why: "Because dislocations cannot easily cut past the dispersed precipitates, yield strength and hardness increase dramatically." },
+          { cat: "Shaping Processes", q: "Which process forces a heated metal billet through a shaped die to produce long, continuous lengths of constant cross-section (e.g. window frames)?", options: ["Sand casting", "Extrusion", "Turning", "Injection moulding"], answer: "Extrusion", why: "Extrusion pushes metal/plastic through a die to make continuous profiles like tubes, rods, or aluminium frames." },
+          { cat: "Shaping Processes", q: "What is press forming (deep drawing / stamping) typically used for?", options: ["Shaping flat sheet metal (e.g. car body panels) between a punch and die", "Pouring molten cast iron into sand", "Cutting internal threads on a lathe", "Sintering ceramic powders"], answer: "Shaping flat sheet metal (e.g. car body panels) between a punch and die", why: "Press forming deforms ductile sheet metal under high force between matching dies." },
+          { cat: "Polymer Processing", q: "Which process is best suited for mass-producing complex, high-precision thermoplastic parts like ABS power tool housings?", options: ["Injection moulding", "Sintering", "Forging", "Sand casting"], answer: "Injection moulding", why: "Molten thermoplastic pellets are injected under high pressure into a closed cooled mould for rapid, repeatable production." },
+          { cat: "Ceramic Processing", q: "How are engineering ceramics like silicon carbide typically consolidated from powder form into a solid part?", options: ["Welding", "Sintering / firing at high temperature", "Cold rolling", "Extrusion of molten metal"], answer: "Sintering / firing at high temperature", why: "Ceramic powders are pressed into shape and fired/sintered so particles fuse together without fully melting." },
+          { cat: "Machining", q: "Which machining process rotates the workpiece against a stationary single-point cutting tool to create cylindrical parts?", options: ["Forging", "Turning (on a lathe)", "Press forming", "Blow moulding"], answer: "Turning (on a lathe)", why: "Turning removes material from a spinning workpiece using a lathe." }
+        ]
       },
-      {
-        cat: "Ferrous Metal",
-        q: "Which ferrous metal (~1.5% C) is very hard, stiff, brittle, and used for cutting tools and springs?",
-        options: ["High carbon steel", "Low carbon steel", "Stainless steel", "Medium carbon steel"],
-        answer: "High carbon steel",
-        why: "Around 1.5% carbon locks the iron lattice tightly — giving very high hardness and hardenability, at the cost of brittleness."
-      },
-      {
-        cat: "Ferrous Metal",
-        q: "Why does stainless steel resist rusting in cutlery, sinks, and kitchen surfaces?",
-        options: ["It contains no iron", "It contains chromium", "It contains ~2% carbon", "It is coated in zinc"],
-        answer: "It contains chromium",
-        why: "Chromium forms a protective passive oxide layer on stainless steel so it does NOT rust. Its real limitations are cost and being harder to machine."
-      },
-      {
-        cat: "Ferrous Metal",
-        q: "Which of these is a genuine limitation of stainless steel (unlike plain carbon steels)?",
-        options: ["Rusts rapidly in air", "Expensive and harder to machine", "Cannot be used near water", "Melts below 500 °C"],
-        answer: "Expensive and harder to machine",
-        why: "Watch out for the common notes trap: stainless steel does NOT rust! Its main drawbacks are higher cost and harder machinability."
-      },
-      {
-        cat: "Ferrous Metal",
-        q: "Why is low carbon steel ideal for car body panels that experience crash impacts?",
-        options: ["It is extremely brittle", "It is malleable and absorbs energy", "It has the highest carbon %", "It is immune to rust"],
-        answer: "It is malleable and absorbs energy",
-        why: "Low carbon steel is malleable and ductile — easy to roll/form into body panels and able to deform to absorb energy during a crash."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "When justifying aluminium alloy for an aircraft skin, which exact OCR phrase should you write instead of 'lightweight'?",
-        options: ["High density", "Low density", "High melting point", "High carbon content"],
-        answer: "Low density",
-        why: "OCR mark schemes often reject 'lightweight' on its own. Always write 'low density' (or 'high strength-to-weight ratio')."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Why is aluminium (with a steel core) used for overhead power transmission lines instead of pure copper?",
-        options: ["Aluminium is a better conductor", "Aluminium has lower density and lower cost", "Copper melts in sunlight", "Copper cannot be drawn into wires"],
-        answer: "Aluminium has lower density and lower cost",
-        why: "Although copper conducts slightly better, pure copper cables would be too heavy (sagging between pylons) and much more expensive."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Which non-ferrous metal is chosen for medical implants because it is tough, corrosion resistant, biocompatible, and has a high strength-to-weight ratio?",
-        options: ["Brass", "Zinc", "Titanium", "Copper"],
-        answer: "Titanium",
-        why: "Titanium does not react with the human body (biocompatible) and combines toughness with corrosion resistance and a high strength-to-weight ratio."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Which two key properties make copper the standard choice for domestic electrical cables?",
-        options: ["High hardness and brittleness", "High ductility and high electrical conductivity", "Low melting point and sacrificial reactivity", "High density and magnetism"],
-        answer: "High ductility and high electrical conductivity",
-        why: "Copper conducts electricity efficiently with low resistance, and its high ductility allows it to be drawn into thin wires."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Which material is used for jet engine turbine blades because it withstands creep at very high temperatures?",
-        options: ["Zinc", "Brass", "Nickel-based superalloys", "Cast iron"],
-        answer: "Nickel-based superalloys",
-        why: "Turbine blades experience constant high stress at extreme temperatures; nickel-based superalloys resist creep failure in those conditions."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Why is zinc used to coat (galvanise) steel structures outdoors?",
-        options: ["It is less reactive than steel", "It is very reactive (sacrificial anode) and has a low melting point", "It increases steel's carbon %", "It makes steel magnetic"],
-        answer: "It is very reactive (sacrificial anode) and has a low melting point",
-        why: "Zinc is more reactive than iron, so it corrodes sacrificially even when scratched, and its low melting point makes hot-dip coating practical."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Brass is an alloy of which two metals?",
-        options: ["Copper + Tin", "Copper + Zinc", "Iron + Chromium", "Aluminium + Nickel"],
-        answer: "Copper + Zinc",
-        why: "Brass is a copper–zinc alloy known for high machinability, strength, and corrosion resistance."
-      },
-      {
-        cat: "Non-Ferrous Metal",
-        q: "Which application is a classic use for brass due to its high machinability, strength, and corrosion resistance?",
-        options: ["Aircraft fuselage skin", "Plumbing fittings", "Jet turbine blades", "Transmission gears"],
-        answer: "Plumbing fittings",
-        why: "Brass machines cleanly into threaded pipe joints/valves and resists corrosion from water."
-      },
-      {
-        cat: "Carbon % Dial",
-        q: "As you increase the carbon content in ferrous metals (from ~0.3% to ~1.5%), what happens to the metal's ductility and weldability?",
-        options: ["Both increase", "Both decrease", "Ductility increases, weldability decreases", "Neither changes"],
-        answer: "Both decrease",
-        why: "More carbon atoms block iron layers from sliding — increasing hardness and brittleness, while decreasing ductility and weldability."
+      failure: {
+        icon: "🛡️",
+        title: "Failure Mechanisms & Prevention Complete!",
+        tip: "Covers pitting, stress corrosion cracking, fatigue, sacrificial anodes & geometry fixes (4.1).",
+        items: [
+          { cat: "Corrosion", q: "What is pitting corrosion?", options: ["Uniform rust over an entire sheet", "Localised, small deep holes/cavities that penetrate into a metal surface", "Cracking caused only by heat", "Softening caused by annealing"], answer: "Localised, small deep holes/cavities that penetrate into a metal surface", why: "Pitting is dangerous because the surface looks mostly intact while deep pits severely weaken the structure." },
+          { cat: "Corrosion", q: "Which two conditions must BOTH be present to cause Stress Corrosion Cracking (SCC)?", options: ["High heat + zero load", "Tensile stress + a specific corrosive environment", "Compressive stress + dry air", "Pure water + low temperature"], answer: "Tensile stress + a specific corrosive environment", why: "SCC causes sudden brittle cracking when a metal under tensile stress sits in a corrosive environment." },
+          { cat: "Corrosion Prevention", q: "How does a sacrificial anode (e.g. zinc block on a steel ship hull) protect steel from rusting?", options: ["It paints the steel white", "It is MORE reactive than iron, so it corrodes first in place of the steel", "It is less reactive than iron", "It heats the water around the hull"], answer: "It is MORE reactive than iron, so it corrodes first in place of the steel", why: "Because zinc gives up electrons more easily than iron, the zinc anode corrodes sacrificially while the steel stays intact." },
+          { cat: "Corrosion Prevention", q: "What is galvanising?", options: ["Heating steel and plunging it in oil", "Coating steel with a thin layer of zinc (barrier + sacrificial protection)", "Removing carbon from steel", "Press-forming aluminium"], answer: "Coating steel with a thin layer of zinc (barrier + sacrificial protection)", why: "Even if a galvanised coating gets scratched, the surrounding zinc still protects the exposed steel sacrificially." },
+          { cat: "Corrosion Prevention", q: "Which corrosion prevention method uses a thin metal layer deposited onto a workpiece using an electric current in an electrolyte bath?", options: ["Electroplating", "Annealing", "Sintering", "Powder coating"], answer: "Electroplating", why: "Electroplating bonds a thin, decorative or corrosion-resistant metal layer (e.g. chrome, nickel) to the surface." },
+          { cat: "Fatigue", q: "What causes fatigue failure in a mechanical component?", options: ["A single massive static load above UTS", "Repeated cyclic loading over time, even at stresses BELOW the yield strength", "Exposure to UV light only", "Leaving the part idle"], answer: "Repeated cyclic loading over time, even at stresses BELOW the yield strength", why: "Cyclic stresses initiate microscopic cracks that gradually grow (propagate) until sudden brittle fracture occurs." },
+          { cat: "Prevention via Geometry", q: "Why should engineers replace sharp internal corners with smooth rounded fillets or bevels?", options: ["To increase density", "To reduce stress concentrations and distribute load evenly", "To make the part rust faster", "To decrease electrical conductivity"], answer: "To reduce stress concentrations and distribute load evenly", why: "Sharp corners focus stress (stress raisers), making them prime sites for cracks and fatigue failure." },
+          { cat: "Prevention via Finish", q: "How does surface finishing / polishing help prevent fatigue failure?", options: ["It melts the core", "It removes microscopic surface scratches/flaws where fatigue cracks initiate", "It makes the material heavier", "It increases grain elongation"], answer: "It removes microscopic surface scratches/flaws where fatigue cracks initiate", why: "Smooth, polished surfaces remove tiny notches/stress raisers so cyclic cracks take far longer to start." },
+          { cat: "Failure Mechanism", q: "What is the key difference between ductile failure and brittle fracture?", options: ["Ductile failure happens without warning", "Ductile failure shows warning plastic deformation/necking first; brittle fracture is sudden with little warning", "Brittle fracture only happens in plastics", "They look identical"], answer: "Ductile failure shows warning plastic deformation/necking first; brittle fracture is sudden with little warning", why: "That's why engineering ceramics can shatter suddenly under impact or tension." },
+          { cat: "Prevention via Geometry", q: "Why do designers try to maintain consistent cross-sections and reduce unnecessary keyways/holes in loaded shafts?", options: ["To cut down on material", "To avoid sudden stiffness changes and stress concentrations", "To lower the melting point", "To increase corrosion"], answer: "To avoid sudden stiffness changes and stress concentrations", why: "Abrupt changes in cross-section, holes, and keyways act as stress raisers that initiate fatigue cracks." }
+        ]
       }
-    ];
+    };
 
     // =========================================================================
     // 3. UTILITIES & TAB SWITCHING
@@ -662,48 +485,40 @@
 
     function switchTab(tab) {
       activeTab = tab;
-      ['force', 'metals', 'ref'].forEach((t) => {
-        const panel = document.getElementById(`panel-${t}`);
+      ['force', 'metals', 'polymers', 'process', 'failure', 'ref'].forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
-          panel.classList.remove('hidden');
           btn.classList.add('bg-sky-600', 'text-white', 'shadow');
           btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
         } else {
-          panel.classList.add('hidden');
           btn.classList.remove('bg-sky-600', 'text-white', 'shadow');
           btn.classList.add('text-slate-300', 'hover:bg-slate-800');
         }
       });
+
+      document.getElementById('panel-force').classList.toggle('hidden', tab !== 'force');
+      document.getElementById('panel-ref').classList.toggle('hidden', tab !== 'ref');
+
+      const isMcq = ['metals', 'polymers', 'process', 'failure'].includes(tab);
+      document.getElementById('panel-mcq').classList.toggle('hidden', !isMcq);
+      if (isMcq) {
+        startMcqRound(tab, false);
+      }
     }
 
     // =========================================================================
-    // 4. MODE 1 LOGIC: FORCE TEST (MECHANICAL VS PHYSICAL)
+    // 4. MODE 1: FORCE TEST LOGIC
     // =========================================================================
-    let forceDeck = [];
-    let forceIdx = 0;
-    let forceCorrect = 0;
-    let forceAnswered = 0;
-    let forceStreak = 0;
-    let forceMistakes = [];
-    let forceAwaitingNext = false;
-    let forceIsMistakeDrill = false;
+    let forceDeck = [], forceIdx = 0, forceCorrect = 0, forceAnswered = 0, forceStreak = 0, forceMistakes = [], forceAwaitingNext = false;
 
     function startForceRound(mistakesOnly = false) {
-      forceIsMistakeDrill = mistakesOnly && forceMistakes.length > 0;
-      forceDeck = shuffle(forceIsMistakeDrill ? forceMistakes : forceProperties);
-      forceIdx = 0;
-      forceCorrect = 0;
-      forceAnswered = 0;
-      forceStreak = 0;
-      forceMistakes = [];
-      forceAwaitingNext = false;
+      const isDrill = mistakesOnly && forceMistakes.length > 0;
+      forceDeck = shuffle(isDrill ? forceMistakes : forceProperties);
+      forceIdx = 0; forceCorrect = 0; forceAnswered = 0; forceStreak = 0; forceMistakes = []; forceAwaitingNext = false;
 
       document.getElementById('force-quiz-body').classList.remove('hidden');
       document.getElementById('force-complete').classList.add('hidden');
-      document.getElementById('force-mode-badge').textContent = forceIsMistakeDrill
-        ? `Mistake Drill (${forceDeck.length})`
-        : `All ${forceDeck.length} Spec Properties`;
+      document.getElementById('force-mode-badge').textContent = isDrill ? `Mistake Drill (${forceDeck.length})` : `All ${forceDeck.length} Spec Properties`;
 
       updateForceStats();
       renderForceQuestion();
@@ -711,27 +526,21 @@
 
     function updateForceStats() {
       document.getElementById('force-score').textContent = `${forceCorrect} / ${forceAnswered}`;
-      const acc = forceAnswered === 0 ? '—' : `${Math.round((forceCorrect / forceAnswered) * 100)}%`;
-      document.getElementById('force-accuracy').textContent = acc;
+      document.getElementById('force-accuracy').textContent = forceAnswered === 0 ? '—' : `${Math.round((forceCorrect / forceAnswered) * 100)}%`;
       document.getElementById('force-streak').textContent = `${forceStreak} 🔥`;
-      const currentNum = Math.min(forceIdx + 1, forceDeck.length);
-      document.getElementById('force-progress').textContent = `${currentNum} / ${forceDeck.length}`;
-      const pct = forceDeck.length === 0 ? 0 : (forceAnswered / forceDeck.length) * 100;
-      document.getElementById('force-progressbar').style.width = `${pct}%`;
+      document.getElementById('force-progress').textContent = `${Math.min(forceIdx + 1, forceDeck.length)} / ${forceDeck.length}`;
+      document.getElementById('force-progressbar').style.width = `${forceDeck.length === 0 ? 0 : (forceAnswered / forceDeck.length) * 100}%`;
     }
 
     function renderForceQuestion() {
       const item = forceDeck[forceIdx];
       document.getElementById('force-question').textContent = item.name;
-      const trapBadge = document.getElementById('force-trap-badge');
-      if (item.trap) trapBadge.classList.remove('hidden');
-      else trapBadge.classList.add('hidden');
-
+      document.getElementById('force-trap-badge').classList.toggle('hidden', !item.trap);
       document.getElementById('force-feedback').classList.add('hidden');
-      document.getElementById('btn-mechanical').disabled = false;
-      document.getElementById('btn-physical').disabled = false;
-      document.getElementById('btn-mechanical').classList.remove('opacity-50');
-      document.getElementById('btn-physical').classList.remove('opacity-50');
+      ['btn-mechanical', 'btn-physical'].forEach((id) => {
+        const b = document.getElementById(id);
+        b.disabled = false; b.classList.remove('opacity-50');
+      });
       forceAwaitingNext = false;
     }
 
@@ -739,42 +548,35 @@
       if (forceAwaitingNext || forceIdx >= forceDeck.length) return;
       const item = forceDeck[forceIdx];
       const isCorrect = choice === item.type;
-
-      forceAnswered++;
-      forceAwaitingNext = true;
+      forceAnswered++; forceAwaitingNext = true;
 
       const card = document.getElementById('force-card');
       card.classList.remove('card-flash-correct', 'card-flash-wrong');
-      void card.offsetWidth; // trigger reflow
+      void card.offsetWidth;
 
       const fb = document.getElementById('force-feedback');
       const fbTitle = document.getElementById('force-feedback-title');
-      const fbText = document.getElementById('force-feedback-text');
-
       fb.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'bg-rose-500/15', 'border-rose-500/40');
 
       if (isCorrect) {
-        forceCorrect++;
-        forceStreak++;
+        forceCorrect++; forceStreak++;
         card.classList.add('card-flash-correct');
         fb.classList.add('bg-emerald-500/15', 'border-emerald-500/40');
         fbTitle.className = 'font-bold text-sm text-emerald-300';
         fbTitle.textContent = `✅ Correct! ${item.name} is ${item.type}.`;
       } else {
-        forceStreak = 0;
-        forceMistakes.push(item);
+        forceStreak = 0; forceMistakes.push(item);
         card.classList.add('card-flash-wrong');
         fb.classList.add('bg-rose-500/15', 'border-rose-500/40');
         fbTitle.className = 'font-bold text-sm text-rose-300';
         fbTitle.textContent = `❌ Not quite — ${item.name} is ${item.type}.`;
       }
 
-      fbText.textContent = item.why;
-      document.getElementById('btn-mechanical').disabled = true;
-      document.getElementById('btn-physical').disabled = true;
-      document.getElementById('btn-mechanical').classList.add('opacity-50');
-      document.getElementById('btn-physical').classList.add('opacity-50');
-
+      document.getElementById('force-feedback-text').textContent = item.why;
+      ['btn-mechanical', 'btn-physical'].forEach((id) => {
+        const b = document.getElementById(id);
+        b.disabled = true; b.classList.add('opacity-50');
+      });
       updateForceStats();
     }
 
@@ -782,137 +584,83 @@
       if (!forceAwaitingNext) return;
       forceIdx++;
       if (forceIdx >= forceDeck.length) {
-        showForceComplete();
-      } else {
-        updateForceStats();
-        renderForceQuestion();
-      }
+        document.getElementById('force-quiz-body').classList.add('hidden');
+        document.getElementById('force-complete').classList.remove('hidden');
+        const pct = Math.round((forceCorrect / forceDeck.length) * 100);
+        document.getElementById('force-summary-text').textContent = `You scored ${forceCorrect} / ${forceDeck.length} (${pct}%).`;
+        const box = document.getElementById('force-mistakes-list');
+        const btn = document.getElementById('force-drill-mistakes-btn');
+        if (forceMistakes.length > 0) {
+          box.classList.remove('hidden'); btn.classList.remove('hidden');
+          document.getElementById('force-mistakes-ul').innerHTML = forceMistakes.map((m) => `<li class="flex justify-between"><span>${m.name}</span><span class="font-bold text-xs ${m.type === 'Mechanical' ? 'text-indigo-300' : 'text-amber-300'}">${m.type}</span></li>`).join('');
+        } else { box.classList.add('hidden'); btn.classList.add('hidden'); }
+      } else { updateForceStats(); renderForceQuestion(); }
     }
 
-    function showForceComplete() {
-      document.getElementById('force-quiz-body').classList.add('hidden');
-      document.getElementById('force-complete').classList.remove('hidden');
-
-      const pct = Math.round((forceCorrect / forceDeck.length) * 100);
-      document.getElementById('force-summary-text').textContent =
-        `You scored ${forceCorrect} out of ${forceDeck.length} (${pct}%). ${
-          forceMistakes.length === 0
-            ? 'Flawless run! Every single F131 property is locked in.'
-            : `You missed ${forceMistakes.length} propert${forceMistakes.length === 1 ? 'y' : 'ies'} — hit "Drill Mistakes Only" to wipe them out.`
-        }`;
-
-      const mistakesBox = document.getElementById('force-mistakes-list');
-      const mistakesUl = document.getElementById('force-mistakes-ul');
-      const drillBtn = document.getElementById('force-drill-mistakes-btn');
-
-      if (forceMistakes.length > 0) {
-        mistakesBox.classList.remove('hidden');
-        drillBtn.classList.remove('hidden');
-        mistakesUl.innerHTML = forceMistakes
-          .map(
-            (m) =>
-              `<li class="flex items-center justify-between gap-2"><span>${m.name}</span><span class="text-xs font-bold ${
-                m.type === 'Mechanical' ? 'text-indigo-300' : 'text-amber-300'
-              }">${m.type}</span></li>`
-          )
-          .join('');
-      } else {
-        mistakesBox.classList.add('hidden');
-        drillBtn.classList.add('hidden');
-      }
-    }
-
-    // Keyboard shortcuts for Force Test Mode
     window.addEventListener('keydown', (e) => {
       if (activeTab !== 'force') return;
       const key = e.key.toLowerCase();
       if (!forceAwaitingNext) {
-        if (key === 'arrowleft' || key === 'm') {
-          e.preventDefault();
-          answerForce('Mechanical');
-        } else if (key === 'arrowright' || key === 'p') {
-          e.preventDefault();
-          answerForce('Physical');
-        }
-      } else if (key === 'enter' || key === ' ') {
-        e.preventDefault();
-        nextForceQuestion();
-      }
+        if (key === 'arrowleft' || key === 'm') { e.preventDefault(); answerForce('Mechanical'); }
+        else if (key === 'arrowright' || key === 'p') { e.preventDefault(); answerForce('Physical'); }
+      } else if (key === 'enter' || key === ' ') { e.preventDefault(); nextForceQuestion(); }
     });
 
     // =========================================================================
-    // 5. MODE 2 LOGIC: FERROUS & NON-FERROUS METALS QUIZ
+    // 5. REUSABLE MCQ ENGINE
     // =========================================================================
-    let metalsDeck = [];
-    let metalsIdx = 0;
-    let metalsCorrect = 0;
-    let metalsAnswered = 0;
-    let metalsStreak = 0;
-    let metalsMistakes = [];
-    let metalsAwaitingNext = false;
+    let mcqDeck = [], mcqIdx = 0, mcqCorrect = 0, mcqAnswered = 0, mcqStreak = 0, mcqMistakes = [], mcqAwaitingNext = false;
 
-    function startMetalsRound(mistakesOnly = false) {
-      const isDrill = mistakesOnly && metalsMistakes.length > 0;
-      metalsDeck = shuffle(isDrill ? metalsMistakes : metalsQuestions);
-      metalsIdx = 0;
-      metalsCorrect = 0;
-      metalsAnswered = 0;
-      metalsStreak = 0;
-      metalsMistakes = [];
-      metalsAwaitingNext = false;
+    function startMcqRound(deckKey, mistakesOnly = false) {
+      const meta = decks[deckKey];
+      const isDrill = mistakesOnly && mcqMistakes.length > 0;
+      mcqDeck = shuffle(isDrill ? mcqMistakes : meta.items);
+      mcqIdx = 0; mcqCorrect = 0; mcqAnswered = 0; mcqStreak = 0; mcqMistakes = []; mcqAwaitingNext = false;
 
-      document.getElementById('metals-quiz-body').classList.remove('hidden');
-      document.getElementById('metals-complete').classList.add('hidden');
-      document.getElementById('metals-mode-badge').textContent = isDrill
-        ? `Mistake Drill (${metalsDeck.length})`
-        : `Full Deck (${metalsDeck.length})`;
+      document.getElementById('mcq-quiz-body').classList.remove('hidden');
+      document.getElementById('mcq-complete').classList.add('hidden');
+      document.getElementById('mcq-mode-badge').textContent = isDrill ? `Mistake Drill (${mcqDeck.length})` : `Full Deck (${mcqDeck.length})`;
+      document.getElementById('mcq-footer-tip').textContent = meta.tip;
+      document.getElementById('mcq-complete-icon').textContent = meta.icon;
+      document.getElementById('mcq-complete-title').textContent = meta.title;
 
-      updateMetalsStats();
-      renderMetalsQuestion();
+      updateMcqStats();
+      renderMcqQuestion();
     }
 
-    function updateMetalsStats() {
-      document.getElementById('metals-score').textContent = `${metalsCorrect} / ${metalsAnswered}`;
-      const acc = metalsAnswered === 0 ? '—' : `${Math.round((metalsCorrect / metalsAnswered) * 100)}%`;
-      document.getElementById('metals-accuracy').textContent = acc;
-      document.getElementById('metals-streak').textContent = `${metalsStreak} 🔥`;
-      const currentNum = Math.min(metalsIdx + 1, metalsDeck.length);
-      document.getElementById('metals-progress').textContent = `${currentNum} / ${metalsDeck.length}`;
-      const pct = metalsDeck.length === 0 ? 0 : (metalsAnswered / metalsDeck.length) * 100;
-      document.getElementById('metals-progressbar').style.width = `${pct}%`;
+    function updateMcqStats() {
+      document.getElementById('mcq-score').textContent = `${mcqCorrect} / ${mcqAnswered}`;
+      document.getElementById('mcq-accuracy').textContent = mcqAnswered === 0 ? '—' : `${Math.round((mcqCorrect / mcqAnswered) * 100)}%`;
+      document.getElementById('mcq-streak').textContent = `${mcqStreak} 🔥`;
+      document.getElementById('mcq-progress').textContent = `${Math.min(mcqIdx + 1, mcqDeck.length)} / ${mcqDeck.length}`;
+      document.getElementById('mcq-progressbar').style.width = `${mcqDeck.length === 0 ? 0 : (mcqAnswered / mcqDeck.length) * 100}%`;
     }
 
-    function renderMetalsQuestion() {
-      const item = metalsDeck[metalsIdx];
-      document.getElementById('metals-category-badge').textContent = item.cat;
-      document.getElementById('metals-question').textContent = item.q;
-      document.getElementById('metals-feedback').classList.add('hidden');
-      metalsAwaitingNext = false;
+    function renderMcqQuestion() {
+      const item = mcqDeck[mcqIdx];
+      document.getElementById('mcq-category-badge').textContent = item.cat;
+      document.getElementById('mcq-question').textContent = item.q;
+      document.getElementById('mcq-feedback').classList.add('hidden');
+      mcqAwaitingNext = false;
 
-      const optionsContainer = document.getElementById('metals-options');
-      const shuffledOpts = shuffle(item.options);
+      const optionsContainer = document.getElementById('mcq-options');
       optionsContainer.innerHTML = '';
-
-      shuffledOpts.forEach((opt) => {
+      shuffle(item.options).forEach((opt) => {
         const btn = document.createElement('button');
-        btn.className =
-          'metal-opt btn-tactile text-left p-4 rounded-2xl border border-slate-700 bg-slate-800/70 hover:bg-slate-800 hover:border-sky-400/70 text-sm font-semibold text-slate-100 transition-all';
+        btn.className = 'mcq-opt btn-tactile text-left p-4 rounded-2xl border border-slate-700 bg-slate-800/70 hover:bg-slate-800 hover:border-sky-400/70 text-sm font-semibold text-slate-100 transition-all';
         btn.textContent = opt;
-        btn.onclick = () => answerMetals(opt, btn);
+        btn.onclick = () => answerMcq(opt, btn);
         optionsContainer.appendChild(btn);
       });
     }
 
-    function answerMetals(choice, clickedBtn) {
-      if (metalsAwaitingNext || metalsIdx >= metalsDeck.length) return;
-      const item = metalsDeck[metalsIdx];
+    function answerMcq(choice, clickedBtn) {
+      if (mcqAwaitingNext || mcqIdx >= mcqDeck.length) return;
+      const item = mcqDeck[mcqIdx];
       const isCorrect = choice === item.answer;
+      mcqAnswered++; mcqAwaitingNext = true;
 
-      metalsAnswered++;
-      metalsAwaitingNext = true;
-
-      const allBtns = document.querySelectorAll('.metal-opt');
-      allBtns.forEach((btn) => {
+      document.querySelectorAll('.mcq-opt').forEach((btn) => {
         btn.disabled = true;
         if (btn.textContent === item.answer) {
           btn.classList.remove('border-slate-700', 'bg-slate-800/70');
@@ -920,86 +668,54 @@
         } else if (btn === clickedBtn && !isCorrect) {
           btn.classList.remove('border-slate-700', 'bg-slate-800/70');
           btn.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
-        } else {
-          btn.classList.add('opacity-45');
-        }
+        } else { btn.classList.add('opacity-45'); }
       });
 
-      const card = document.getElementById('metals-card');
+      const card = document.getElementById('mcq-card');
       card.classList.remove('card-flash-correct', 'card-flash-wrong');
       void card.offsetWidth;
 
-      const fb = document.getElementById('metals-feedback');
-      const fbTitle = document.getElementById('metals-feedback-title');
-      const fbText = document.getElementById('metals-feedback-text');
+      const fb = document.getElementById('mcq-feedback');
+      const fbTitle = document.getElementById('mcq-feedback-title');
       fb.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'bg-rose-500/15', 'border-rose-500/40');
 
       if (isCorrect) {
-        metalsCorrect++;
-        metalsStreak++;
+        mcqCorrect++; mcqStreak++;
         card.classList.add('card-flash-correct');
         fb.classList.add('bg-emerald-500/15', 'border-emerald-500/40');
         fbTitle.className = 'font-bold text-sm text-emerald-300';
         fbTitle.textContent = '✅ Spot on!';
       } else {
-        metalsStreak = 0;
-        metalsMistakes.push(item);
+        mcqStreak = 0; mcqMistakes.push(item);
         card.classList.add('card-flash-wrong');
         fb.classList.add('bg-rose-500/15', 'border-rose-500/40');
         fbTitle.className = 'font-bold text-sm text-rose-300';
         fbTitle.textContent = `❌ Correct answer: ${item.answer}`;
       }
 
-      fbText.textContent = item.why;
-      updateMetalsStats();
+      document.getElementById('mcq-feedback-text').textContent = item.why;
+      updateMcqStats();
     }
 
-    function nextMetalsQuestion() {
-      if (!metalsAwaitingNext) return;
-      metalsIdx++;
-      if (metalsIdx >= metalsDeck.length) {
-        showMetalsComplete();
-      } else {
-        updateMetalsStats();
-        renderMetalsQuestion();
-      }
+    function nextMcqQuestion() {
+      if (!mcqAwaitingNext) return;
+      mcqIdx++;
+      if (mcqIdx >= mcqDeck.length) {
+        document.getElementById('mcq-quiz-body').classList.add('hidden');
+        document.getElementById('mcq-complete').classList.remove('hidden');
+        const pct = Math.round((mcqCorrect / mcqDeck.length) * 100);
+        document.getElementById('mcq-summary-text').textContent = `You scored ${mcqCorrect} / ${mcqDeck.length} (${pct}%).`;
+        const box = document.getElementById('mcq-mistakes-list');
+        const btn = document.getElementById('mcq-drill-mistakes-btn');
+        if (mcqMistakes.length > 0) {
+          box.classList.remove('hidden'); btn.classList.remove('hidden');
+          document.getElementById('mcq-mistakes-ul').innerHTML = mcqMistakes.map((m) => `<li class="text-xs sm:text-sm"><span class="text-slate-400">${m.cat}:</span> <span class="text-white font-semibold">${m.answer}</span></li>`).join('');
+        } else { box.classList.add('hidden'); btn.classList.add('hidden'); }
+      } else { updateMcqStats(); renderMcqQuestion(); }
     }
 
-    function showMetalsComplete() {
-      document.getElementById('metals-quiz-body').classList.add('hidden');
-      document.getElementById('metals-complete').classList.remove('hidden');
-
-      const pct = Math.round((metalsCorrect / metalsDeck.length) * 100);
-      document.getElementById('metals-summary-text').textContent =
-        `You scored ${metalsCorrect} out of ${metalsDeck.length} (${pct}%). ${
-          metalsMistakes.length === 0
-            ? 'Perfect score across Ferrous & Non-Ferrous metals!'
-            : `You missed ${metalsMistakes.length} question${metalsMistakes.length === 1 ? '' : 's'} — hit "Drill Mistakes" to re-test them.`
-        }`;
-
-      const mistakesBox = document.getElementById('metals-mistakes-list');
-      const mistakesUl = document.getElementById('metals-mistakes-ul');
-      const drillBtn = document.getElementById('metals-drill-mistakes-btn');
-
-      if (metalsMistakes.length > 0) {
-        mistakesBox.classList.remove('hidden');
-        drillBtn.classList.remove('hidden');
-        mistakesUl.innerHTML = metalsMistakes
-          .map(
-            (m) =>
-              `<li class="text-xs sm:text-sm"><span class="text-slate-400">${m.cat}:</span> <span class="text-white font-semibold">${m.answer}</span></li>`
-          )
-          .join('');
-      } else {
-        mistakesBox.classList.add('hidden');
-        drillBtn.classList.add('hidden');
-      }
-    }
-
-    // Boot both modes on load
     window.addEventListener('DOMContentLoaded', () => {
       startForceRound(false);
-      startMetalsRound(false);
     });
   </script>
 </body>
